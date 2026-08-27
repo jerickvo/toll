@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#F4F2ED">
+<meta name="theme-color" content="#0B0B0C">
 <meta name="robots" content="index, follow">
 
-<title>Toll · Scroll a mile. Owe a mile.</title>
+<title>Toll · You scrolled it. Now walk it.</title>
 <meta name="description" content="Toll counts how far you scroll and makes you cover the same distance for real. Until you do, the apps you scroll won’t open.">
 
 <link rel="canonical" href="https://yourdomain.com/">
@@ -16,16 +16,16 @@
 <meta name="twitter:image" content="https://yourdomain.com/og.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toll">
-<meta property="og:title" content="Toll · Scroll a mile. Owe a mile.">
-<meta property="og:description" content="Scroll a mile, owe a mile. The apps you scroll won’t open until you’ve walked it off.">
+<meta property="og:title" content="Toll · You scrolled it. Now walk it.">
+<meta property="og:description" content="Toll counts how far you scroll and makes you cover the same distance for real.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Toll. Scroll a mile. Owe a mile.">
+<meta property="og:image:alt" content="Toll. You scrolled it. Now walk it.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Toll · Scroll a mile. Owe a mile.">
-<meta name="twitter:description" content="Scroll a mile, owe a mile. The apps you scroll won’t open until you’ve walked it off.">
+<meta name="twitter:title" content="Toll · You scrolled it. Now walk it.">
+<meta name="twitter:description" content="Toll counts how far you scroll and makes you cover the same distance for real.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314171A'/%3E%3Cpath d='M10 6v2M10 12v2M10 18v2M10 23h16' fill='none' stroke='%23F4F2ED' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Cg fill='%23F2F0EB'%3E%3Crect x='3' y='7' width='26' height='6'/%3E%3Crect x='13' y='15' width='6' height='12'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -33,249 +33,272 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="rail" id="rail" aria-hidden="true">
-  <div class="rail-tape" id="railTape"></div>
-  <div class="rail-index"></div>
-  <div class="rail-legend"><span>1 MI</span><span>12000 PX</span></div>
-</div>
-
-<header class="masthead" id="masthead">
-  <div class="shell masthead-in">
-    <a class="brand" href="#top">
-      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6v2M10 12v2M10 18v2M10 23h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <span>Toll</span>
-    </a>
-    <p class="odo" id="odo">
-      <span class="odo-k">This page, scrolled</span>
-      <span class="odo-v"><b id="odoNum">0.00</b><i>mi</i></span>
-    </p>
-    <a class="btn btn-line btn-sm cta" href="#join">Join the waitlist</a>
-  </div>
-  <div class="subbar" aria-hidden="true">
-    <div class="subbar-strip" id="subStrip"></div>
-    <div class="shell subbar-in">
-      <span>This page, scrolled</span>
-      <span><b id="odoNumS">0.00</b> mi</span>
-    </div>
-  </div>
-</header>
+<nav class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Toll, home">
+    <svg class="mark-ico" viewBox="0 0 32 32" aria-hidden="true">
+      <rect class="mark-arm" x="1" y="4" width="30" height="7"/>
+      <rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/>
+    </svg>
+    <span class="mark-wm">Toll</span>
+  </a>
+  <p class="nav-meter" id="navMeter">
+    <span class="nav-meter-k">Owed</span>
+    <span class="odo odo-sm" id="odoNav" data-value="0.00" aria-hidden="true"></span>
+    <span class="nav-meter-u">mi</span>
+    <span class="sr" id="odoNavSR">0.00 miles owed</span>
+  </p>
+  <a class="btn btn-line btn-sm" href="#join">Join</a>
+</nav>
 
 <main id="main" tabindex="-1">
 
 <section class="hero" id="top" aria-labelledby="h1">
-  <div class="shell hero-grid">
-    <p class="zero" aria-hidden="true">0.00</p>
-    <div class="hero-type">
-      <p class="label rv" data-d="0">Waitlist open</p>
-      <h1 id="h1">
-        <span class="rv" data-d="1">Scroll a mile.</span>
-        <span class="rv" data-d="2">Owe a <em>mile.</em></span>
-      </h1>
-      <p class="lead rv" data-d="3">
-        Toll counts how far you scroll and makes you cover the same distance for real.
-        <strong>Until you do, the apps you scroll won’t open.</strong>
-      </p>
-      <div class="rv" data-d="4">
-        <form class="signup" data-waitlist action="https://formspree.io/f/xpqvkgqn" method="POST" novalidate>
-          <label class="sr" for="email-hero">Email address</label>
-          <input class="field" type="email" id="email-hero" name="email" required
-                 placeholder="you@email.com" autocomplete="email" spellcheck="false" aria-describedby="msg-hero">
-          <input class="pot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-solid" type="submit" data-label="Join the waitlist">Join the waitlist</button>
-        </form>
-        <div class="fieldrule" aria-hidden="true"></div>
-        <p class="msg" id="msg-hero" role="alert"></p>
-        <p class="note">One email when there’s something to try. That’s it.</p>
-        <div class="done" tabindex="-1" hidden>
-          <span class="done-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
-          </span>
-          <div><p class="done-t">You’re on the list.</p><p>We’ll email you the day there’s a build. Nothing before that.</p></div>
-        </div>
-      </div>
-      <p class="calib rv" data-d="6">
-        <span>1 mi = 12,000 px</span>
-        <span>Measured on this page</span>
-        <span>Not stored, not sent</span>
-      </p>
-    </div>
+  <div class="hero-count" aria-hidden="true">
+    <span class="odo odo-xl" id="odoHero" data-value="0.00"></span>
+    <span class="hero-count-u">mi owed</span>
+  </div>
 
-    <ol class="steps rv" data-d="5">
-      <li><span class="n">01</span><span>You scroll. Toll <b>adds up the distance</b>.</span></li>
-      <li><span class="n">02</span><span>Past your limit, <b>those apps stop opening</b>.</span></li>
-      <li><span class="n">03</span><span>Go cover that distance. <b>They open again</b>.</span></li>
+  <div class="hero-body">
+    <h1 id="h1" class="display">
+      <span class="wipe"><span>You scrolled it.</span></span>
+      <span class="wipe"><span>Now <em>walk</em> it.</span></span>
+    </h1>
+    <p class="hero-sub wipe"><span>Toll counts how far you scroll and charges you the same distance back. Until you cover it, the apps you scroll stay shut.</span></p>
+
+    <div class="hero-form wipe"><span>
+      <form class="signup" data-waitlist action="https://formspree.io/f/xpqvkgqn" method="POST" novalidate>
+        <label class="sr" for="email-hero">Email address</label>
+        <input class="field" type="email" id="email-hero" name="email" required
+               placeholder="you@email.com" autocomplete="email" spellcheck="false" aria-describedby="msg-hero">
+        <input class="pot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-fill" type="submit" data-label="Join the waitlist"><span>Join the waitlist</span></button>
+      </form>
+      <p class="msg" id="msg-hero" role="alert"></p>
+      <p class="note">One email when there’s something to try. That’s it.</p>
+      <div class="done" tabindex="-1" hidden>
+        <svg class="done-gate" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="mark-arm" x="1" y="4" width="30" height="7"/>
+          <rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/>
+        </svg>
+        <div><p class="done-t">You’re on the list.</p><p>We’ll email you the day there’s a build. Nothing before that.</p></div>
+      </div>
+    </span></div>
+  </div>
+
+  <div class="hero-rail" aria-hidden="true">
+    <span class="hero-rail-k">1 mi = 12,000 px scrolled</span>
+    <span class="hero-rail-line"><i id="heroFill"></i></span>
+    <span class="hero-rail-k">Measured here. Not stored.</span>
+  </div>
+</section>
+
+<section class="track" id="how" aria-labelledby="track-h">
+  <h2 class="sr" id="track-h">How Toll works</h2>
+  <div class="shell">
+    <p class="kicker">The loop</p>
+  </div>
+  <div class="track-rig">
+    <span class="track-line" aria-hidden="true"><i id="trackFill"></i></span>
+    <ol class="track-stops">
+      <li class="stop" data-stop="0">
+        <span class="stop-n">01</span>
+        <h3 class="stop-t">You scroll</h3>
+        <p class="stop-p">Toll measures the distance and adds it to what you owe.</p>
+      </li>
+      <li class="stop" data-stop="1">
+        <span class="stop-n">02</span>
+        <h3 class="stop-t">You hit the limit</h3>
+        <p class="stop-p">The apps you scroll most stop opening. There is no ignore button.</p>
+      </li>
+      <li class="stop" data-stop="2">
+        <span class="stop-n">03</span>
+        <h3 class="stop-t">You pay the distance</h3>
+        <p class="stop-p">Walk it, run it, ride it. Your workout app tells Toll. The balance drops.</p>
+      </li>
     </ol>
   </div>
 </section>
 
-<section class="sec gauge-sec" id="how" aria-labelledby="how-h">
-  <div class="shell">
-    <div class="sec-head">
-      <p class="label rv">Fig. 01 · The meter</p>
-      <h2 class="h2 rv" id="how-h">Here’s what a mile of scrolling costs.</h2>
+<section class="slab" aria-labelledby="slab-h">
+  <p class="display slab-t" id="slab-h">
+    <span class="wipe"><span>Digital distance</span></span>
+    <span class="wipe"><span>has a <em>physical</em> cost.</span></span>
+  </p>
+</section>
+
+<section class="demo-sec" id="demo" aria-labelledby="demo-h">
+  <div class="shell demo-head">
+    <div>
+      <p class="kicker">Live</p>
+      <h2 class="display h2" id="demo-h">Watch a mile add up.</h2>
     </div>
+    <p class="demo-note">A working sketch of the loop, sped up. The real thing runs on your machine and reads your workout app.</p>
   </div>
 
-  <div class="gauge-bleed">
-    <div class="gauge rv" id="demo">
-      <span class="corner tl" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span>
-      <div class="gauge-bar">
-        <span class="label">Toll · today</span>
-        <span class="label">Demo</span>
+  <div class="rig">
+    <div class="rig-bar">
+      <span class="rig-id">Toll</span>
+      <span class="rig-state" id="rigState">Under limit</span>
+    </div>
+    <div class="rig-body">
+      <div class="rig-readout">
+        <p class="rig-k">Balance owed</p>
+        <p class="rig-bal"><span class="odo odo-lg" id="odoBal" data-value="0.0" aria-hidden="true"></span><i>mi</i></p>
+        <p class="sr" id="balSR">0.0 miles owed</p>
+        <div class="ladder" aria-hidden="true"><i id="ladderFill"></i></div>
+        <div class="rig-legend" aria-hidden="true"><span>0.0</span><span>Locks at 1.0</span></div>
+        <p class="rig-note" id="rigNote">You owe nothing yet. Scroll the feed.</p>
       </div>
-      <div class="gauge-body">
-        <div class="feed-col">
-          <div class="feed" id="feed" tabindex="0" role="group"
-               aria-label="Demo feed. Scroll inside it, or use the arrow keys, to run up a balance.">
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post"><i></i><div><b></b><b></b><b></b></div></div>
-            <div class="post tall"><i></i><div><b></b><b></b><b></b></div></div>
-          </div>
-          <div class="feed-fade" aria-hidden="true"></div>
-          <p class="feed-hint" id="feedHint" aria-hidden="true"></p>
-
-          <div class="lockplate" id="lockplate" hidden>
-            <span class="lockplate-ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
-            </span>
-            <p class="lockplate-t">Locked</p>
-            <p class="lockplate-n" id="lockAmt">1.0 mi to clear</p>
-            <p class="lockplate-w">Not the part you went over by. All of it.</p>
-            <div class="lockplate-acts">
-              <a class="btn btn-solid" href="#join" id="lockCta">Join the waitlist</a>
-              <button class="linkbtn" type="button" id="clearBtn">Say you walked a mile</button>
+      <div class="rig-screen">
+        <div class="feed" id="feed" tabindex="0" role="group"
+             aria-label="Demo feed. Scroll inside it, or use the arrow keys, to run up a balance.">
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+          <div class="unit"><i></i><b></b><b></b></div>
+          <div class="unit tall"><i></i><b></b><b></b><b></b></div>
+        </div>
+        <span class="feed-cue" id="feedCue" aria-hidden="true">Scroll here</span>
+        <div class="shutter" id="shutter" hidden>
+          <span class="shutter-arm" aria-hidden="true"></span>
+          <div class="shutter-in">
+            <p class="shutter-t">Locked</p>
+            <p class="shutter-n" id="shutterAmt">1.0 mi to clear</p>
+            <p class="shutter-w">Not the part you went over by. All of it.</p>
+            <div class="shutter-acts">
+              <a class="btn btn-fill" href="#join" id="rigCta"><span>Join the waitlist</span></a>
+              <button class="quiet" type="button" id="payBtn">Say you walked a mile</button>
             </div>
           </div>
         </div>
-
-        <div class="readout">
-          <p class="label">Balance owed</p>
-          <p class="bal"><span id="bal">0.0</span><i>miles</i></p>
-          <div class="meter" aria-hidden="true"><span id="fill"></span></div>
-          <div class="meter-legend" aria-hidden="true"><span id="legendNow">0.0</span><span>Locks at 1.0</span></div>
-          <p class="state" id="state">You owe nothing yet. Start scrolling.</p>
-        </div>
       </div>
     </div>
   </div>
-
-  <div class="shell">
-    <p class="cap rv">
-      Toll runs on the computer you scroll on. When you go for a walk, your workout app
-      tells Toll how far you went and the balance drops. <strong>You never type a number in.</strong>
-    </p>
-  </div>
-  <p class="sr" id="demoLive" role="status" aria-live="polite"></p>
+  <p class="sr" id="rigLive" role="status" aria-live="polite"></p>
+  <div class="shell"><p class="rig-cap">Toll runs on the computer you scroll on. When you go for a walk, your workout app tells Toll how far you went and the balance drops. <strong>You never type a number in.</strong></p></div>
 </section>
 
-<section class="barrier" id="barrier" aria-labelledby="barrier-h">
-  <div class="barrier-stage">
-    <p class="barrier-line barrier-a" id="barA">Nothing opens</p>
-    <div class="barrier-seam" id="barSeam" aria-hidden="true"><span></span></div>
-    <p class="barrier-line barrier-b" id="barB">until it’s paid.</p>
-    <h2 class="sr" id="barrier-h">Nothing opens until it’s paid</h2>
-    <p class="barrier-foot" id="barFoot">Every mile. Not the overage.</p>
+<section class="gate" id="gate" aria-labelledby="gate-h">
+  <div class="gate-stage">
+    <p class="gate-over display"><span id="gateOverA">No way</span></p>
+    <span class="gate-arm" id="gateArm" aria-hidden="true"></span>
+    <p class="gate-under display"><span id="gateOverB">through.</span></p>
+    <h2 class="sr" id="gate-h">No way through</h2>
+    <p class="gate-foot" id="gateFoot">Every blocker you’ve quit had a button that let you straight back in. You pressed it. Toll doesn’t have one. <strong>The only way back in is miles.</strong></p>
   </div>
 </section>
 
-<section class="sec sec-sunk" id="why" aria-labelledby="why-h">
+<section class="args" id="why" aria-labelledby="why-h">
   <div class="shell">
-    <div class="sec-head">
-      <p class="label rv">Fig. 02 · The argument</p>
-      <h2 class="h2 rv" id="why-h">You’ve deleted a blocker before.</h2>
-    </div>
-    <ol class="args">
-      <li class="rv"><span class="n">01</span>
-        <h3>No ignore button</h3>
-        <p>Every blocker you’ve quit had a button that let you straight back in. You pressed it. Toll doesn’t have one. The only way back in is miles.</p>
+    <p class="kicker">Why it holds</p>
+    <h2 class="display h2" id="why-h">You’ve deleted a blocker before.</h2>
+    <ol class="arg-list">
+      <li>
+        <span class="arg-n">01</span>
+        <h3 class="arg-t">You owe all of it</h3>
+        <p class="arg-p">Owe two miles, walk one, and nothing opens. Toll doesn’t do partial credit. You pay the whole balance or you stay locked out.</p>
       </li>
-      <li class="rv"><span class="n">02</span>
-        <h3>You owe all of it</h3>
-        <p>Owe two miles, walk one, and nothing opens. Toll doesn’t do partial credit. You pay the whole balance or you stay locked out.</p>
+      <li>
+        <span class="arg-n">02</span>
+        <h3 class="arg-t">You can’t just say you moved</h3>
+        <p class="arg-p">Toll reads the distance straight out of your workout app. There’s no box to type a number into. Nothing to round up.</p>
       </li>
-      <li class="rv"><span class="n">03</span>
-        <h3>You can’t just say you moved</h3>
-        <p>Toll reads the distance straight out of your workout app. There’s no box to type a number into. Nothing to round up.</p>
+      <li>
+        <span class="arg-n">03</span>
+        <h3 class="arg-t">Runners start paid up</h3>
+        <p class="arg-p">If you already run, you’re mostly square before you start. A five mile run covers five miles of scrolling.</p>
       </li>
     </ol>
-    <p class="pull rv">
-      If you already run, you’re mostly paid up before you start.
-      A five mile run covers five miles of scrolling.
-    </p>
   </div>
 </section>
 
-<section class="sec spec" id="questions" aria-labelledby="q-h">
+<section class="faq" id="questions" aria-labelledby="faq-h">
   <div class="shell">
-    <div class="sec-head">
-      <p class="label rv">Fig. 03 · Specifications</p>
-      <h2 class="h2 rv" id="q-h">The parts you’re skeptical about.</h2>
-    </div>
-    <dl class="qa">
-      <div class="rv"><dt><span class="n">Q1</span>How does it know I actually moved?</dt>
-        <dd data-note="Setup">It reads finished workouts out of whatever app you already use and counts the distance. You connect it once during setup. Walking, running, cycling, hiking and rowing all count. You pick how much a scrolled mile costs you in real ones.</dd></div>
-      <div class="rv"><dt><span class="n">Q2</span>Can I cheat it?</dt>
-        <dd data-note="Honesty">Yes. You can quit Toll or wipe your machine, and we’re not going to pretend you can’t. What you can’t do is argue your way past it at 11pm, which is when you’d actually try. Those are the ten seconds Toll is built for.</dd></div>
-      <div class="rv"><dt><span class="n">Q3</span>Is this just another blocker I delete in a week?</dt>
-        <dd data-note="Relapse">Maybe. The ones you deleted were free to ignore, so you ignored them. Ignoring Toll means the apps stay shut. You set the limit yourself, so pick a number you’d actually keep.</dd></div>
-      <div class="rv"><dt><span class="n">Q4</span>Where does my scrolling data go?</dt>
-        <dd data-note="Data">Nowhere. It stays on your machine. The one thing that leaves is a read only check on your workout distance. That only happens after you connect the app.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="sec total" id="join" aria-labelledby="join-h">
-  <div class="shell">
-    <p class="label rv">Fig. 04 · The bill</p>
-    <p class="total-fig">
-      <span class="total-lead">You scrolled</span>
-      <span class="total-num"><b id="totalNum">0.00</b><i>mi</i></span>
-      <span class="total-lead">getting here.</span>
-    </p>
-    <div class="total-grid">
-      <div>
-        <h2 class="h2 rv" id="join-h">Toll would have you walk it.</h2>
-        <p class="lead rv">
-          Toll doesn’t exist yet. It’s two high school seniors, some evenings after class,
-          and this page. No price and no launch date. You’ll hear both before anyone else.
-        </p>
+    <p class="kicker">Straight answers</p>
+    <h2 class="display h2" id="faq-h">The parts you’re skeptical about.</h2>
+    <div class="acc" id="acc">
+      <div class="acc-item">
+        <h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="a1" id="q1">
+          <span>How does it know I actually moved?</span>
+          <svg class="acc-gate" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-arm" x="1" y="4" width="30" height="7"/><rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/></svg>
+        </button></h3>
+        <div class="acc-a" id="a1" role="region" aria-labelledby="q1"><p>It reads finished workouts out of whatever app you already use and counts the distance. You connect it once during setup. Walking, running, cycling, hiking and rowing all count. You pick how much a scrolled mile costs you in real ones.</p></div>
       </div>
-      <div class="rv">
+      <div class="acc-item">
+        <h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="a2" id="q2">
+          <span>Can I cheat it?</span>
+          <svg class="acc-gate" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-arm" x="1" y="4" width="30" height="7"/><rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/></svg>
+        </button></h3>
+        <div class="acc-a" id="a2" role="region" aria-labelledby="q2"><p>Yes. You can quit Toll or wipe your machine, and we’re not going to pretend you can’t. What you can’t do is argue your way past it at 11pm, which is when you’d actually try. Those are the ten seconds Toll is built for.</p></div>
+      </div>
+      <div class="acc-item">
+        <h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="a3" id="q3">
+          <span>Is this just another blocker I delete in a week?</span>
+          <svg class="acc-gate" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-arm" x="1" y="4" width="30" height="7"/><rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/></svg>
+        </button></h3>
+        <div class="acc-a" id="a3" role="region" aria-labelledby="q3"><p>Maybe. The ones you deleted were free to ignore, so you ignored them. Ignoring Toll means the apps stay shut. You set the limit yourself, so pick a number you’d actually keep.</p></div>
+      </div>
+      <div class="acc-item">
+        <h3><button class="acc-q" type="button" aria-expanded="false" aria-controls="a4" id="q4">
+          <span>Where does my scrolling data go?</span>
+          <svg class="acc-gate" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark-arm" x="1" y="4" width="30" height="7"/><rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/></svg>
+        </button></h3>
+        <div class="acc-a" id="a4" role="region" aria-labelledby="q4"><p>Nowhere. It stays on your machine. The one thing that leaves is a read only check on your workout distance. That only happens after you connect the app.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bill" id="join" aria-labelledby="join-h">
+  <div class="shell">
+    <p class="kicker kicker-pale">The bill</p>
+    <div class="bill-top">
+      <div>
+        <p class="bill-fig" aria-hidden="true">
+          <span class="odo odo-xl" id="odoBill" data-value="0.00"></span>
+          <span class="bill-u">mi</span>
+        </p>
+        <p class="bill-say">You scrolled that far getting here.</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Rate</dt><dd>1 mi = 12,000 px</dd></div>
+        <div><dt>Scope</dt><dd>This page only</dd></div>
+        <div><dt>Storage</dt><dd>None. Nothing sent.</dd></div>
+      </dl>
+    </div>
+    <h2 class="display h2" id="join-h"><span class="wipe"><span>Toll would make</span></span><span class="wipe"><span>you walk it.</span></span></h2>
+    <div class="bill-grid">
+      <p class="bill-lede">Toll doesn’t exist yet. It’s two high school seniors, some evenings after class, and this page. No price and no launch date. You’ll hear both before anyone else.</p>
+      <div>
         <form class="signup" data-waitlist action="https://formspree.io/f/xpqvkgqn" method="POST" novalidate>
           <label class="sr" for="email-join">Email address</label>
           <input class="field" type="email" id="email-join" name="email" required
                  placeholder="you@email.com" autocomplete="email" spellcheck="false" aria-describedby="msg-join">
           <input class="pot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-solid" type="submit" data-label="Join the waitlist">Join the waitlist</button>
+          <button class="btn btn-fill" type="submit" data-label="Join the waitlist"><span>Join the waitlist</span></button>
         </form>
-        <div class="fieldrule" aria-hidden="true"></div>
         <p class="msg" id="msg-join" role="alert"></p>
         <p class="note">One email when there’s something to try. That’s it.</p>
         <div class="done" tabindex="-1" hidden>
-          <span class="done-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
-          </span>
+          <svg class="done-gate" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="mark-arm" x="1" y="4" width="30" height="7"/>
+            <rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/>
+          </svg>
           <div><p class="done-t">You’re on the list.</p><p>We’ll email you the day there’s a build. Nothing before that.</p></div>
         </div>
       </div>
@@ -286,13 +309,15 @@
 </main>
 
 <footer>
-  <div class="tickband" aria-hidden="true"></div>
-  <div class="shell foot-in">
-    <span class="brand">
-      <svg width="17" height="17" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6v2M10 12v2M10 18v2M10 23h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-      <span>Toll</span>
-    </span>
-    <p>Toll isn’t built yet. There’s nothing to download.</p>
+  <div class="shell foot">
+    <a class="mark" href="#top" aria-label="Toll, back to top">
+      <svg class="mark-ico" viewBox="0 0 32 32" aria-hidden="true">
+        <rect class="mark-arm" x="1" y="4" width="30" height="7"/>
+        <rect class="mark-post" x="12.5" y="13.5" width="7" height="14.5"/>
+      </svg>
+      <span class="mark-wm">Toll</span>
+    </a>
+    <p>Not built yet. Nothing to download.</p>
     <p>&copy; 2026</p>
   </div>
 </footer>

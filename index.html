@@ -22,7 +22,7 @@
 <meta name="robots" content="index, follow">
 
 <title>Toll · Scroll a mile. Owe a mile.</title>
-<meta name="description" content="Toll turns the distance you scroll into distance you owe. The apps you scroll stay shut until you have covered it for real.">
+<meta name="description" content="Toll counts how far you scroll and makes you cover the same distance for real. Until you do, the apps you scroll won’t open.">
 
 <!-- TODO: replace yourdomain.com with your real domain in these four tags -->
 <link rel="canonical" href="https://yourdomain.com/">
@@ -32,13 +32,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toll">
 <meta property="og:title" content="Toll · Scroll a mile. Owe a mile.">
-<meta property="og:description" content="The apps you scroll stay shut until you cover the distance for real.">
+<meta property="og:description" content="Scroll a mile, owe a mile. The apps you scroll won’t open until you’ve walked it off.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Toll. Scroll a mile. Owe a mile.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Toll · Scroll a mile. Owe a mile.">
-<meta name="twitter:description" content="The apps you scroll stay shut until you cover the distance for real.">
+<meta name="twitter:description" content="Scroll a mile, owe a mile. The apps you scroll won’t open until you’ve walked it off.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101010'/%3E%3Cpath d='M10 6v2M10 12v2M10 18v2M10 23h16' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <!-- iOS only accepts PNG here, so this one is a real file rather than a data URI -->
@@ -597,8 +597,8 @@ html.js .rv.now{transition:none}
       <h1 id="h1">Scroll a mile.<br>Owe a <em>mile.</em></h1>
 
       <p class="sub">
-        Toll turns the distance you scroll into distance you owe.
-        <strong>The apps you scroll stay shut until you cover it for real.</strong>
+        Toll counts how far you scroll and makes you cover the same distance for real.
+        <strong>Until you do, the apps you scroll won’t open.</strong>
       </p>
 
       <div class="fwrap">
@@ -613,24 +613,24 @@ html.js .rv.now{transition:none}
           </div>
           <p class="f-msg" id="msg-hero" role="alert"></p>
         </form>
-        <p class="fine f-note">One email when there is something to try. Nothing else, ever.</p>
+        <p class="fine f-note">One email when there’s something to try. That’s it.</p>
 
         <div class="f-done" tabindex="-1" hidden>
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
           </span>
           <div>
-            <p class="done-t">You are on the list.</p>
-            <p>We will email you once there is something real to try.</p>
+            <p class="done-t">You’re on the list.</p>
+            <p>We’ll email you the day there’s a build. Nothing before that.</p>
           </div>
         </div>
       </div>
     </div>
 
     <ol class="steps">
-      <li><span class="n">01</span><span class="t">You scroll. Toll measures the distance and <b>bills you for it</b>.</span></li>
-      <li><span class="n">02</span><span class="t">Past your limit, <b>the apps you scroll stop opening</b>.</span></li>
-      <li><span class="n">03</span><span class="t">Cover the distance and <b>everything opens again</b>.</span></li>
+      <li><span class="n">01</span><span class="t">You scroll. Toll <b>adds up the distance</b>.</span></li>
+      <li><span class="n">02</span><span class="t">Past your limit, <b>those apps stop opening</b>.</span></li>
+      <li><span class="n">03</span><span class="t">Go cover that distance. <b>They open again</b>.</span></li>
     </ol>
   </div>
 </section>
@@ -640,7 +640,7 @@ html.js .rv.now{transition:none}
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow rv">See it</p>
-      <h2 class="h2 rv" id="how-h">Here is the whole idea.</h2>
+      <h2 class="h2 rv" id="how-h">Here’s what a mile of scrolling costs.</h2>
     </div>
 
     <div class="demo rv" id="demo">
@@ -652,7 +652,7 @@ html.js .rv.now{transition:none}
       <div class="demo-grid">
         <div class="feed-col">
           <div class="feed" id="feed" tabindex="0" role="group"
-               aria-label="Demonstration feed. Scroll inside it, or use the arrow keys, to build up a balance.">
+               aria-label="Demo feed. Scroll inside it, or use the arrow keys, to run up a balance.">
             <div class="card"><i></i><div><b></b><b></b><b></b></div></div>
             <div class="card tall"><i></i><div><b></b><b></b><b></b></div></div>
             <div class="card"><i></i><div><b></b><b></b><b></b></div></div>
@@ -690,7 +690,7 @@ html.js .rv.now{transition:none}
             <p class="why">Not the part you went over by. All of it.</p>
             <div class="lock-acts">
               <a class="btn btn-dark" href="#join" id="lockCta">Join the waitlist</a>
-              <button class="lock-reset" type="button" id="clearBtn">Go for a walk and clear it</button>
+              <button class="lock-reset" type="button" id="clearBtn">Say you walked a mile</button>
             </div>
           </div>
         </div>
@@ -703,7 +703,7 @@ html.js .rv.now{transition:none}
           <div class="mlegend" aria-hidden="true"><span id="legendNow">0.0</span><span>Locks at 1.0 mi</span></div>
 
           <span class="pill" id="pill">Under limit</span>
-          <p class="state" id="state">Nothing owed yet. Scroll and watch that change.</p>
+          <p class="state" id="state">You owe nothing yet. Start scrolling.</p>
 
         </div>
       </div>
@@ -711,9 +711,9 @@ html.js .rv.now{transition:none}
     <p class="sr" id="demoLive" role="status" aria-live="polite"></p>
 
     <p class="demo-cap rv">
-      Toll runs on the computer where you do most of your scrolling. The miles come back
-      automatically from the workout app you already use, so there is nothing to log.
-      <strong>The balance clears at zero or it does not clear.</strong>
+      Toll runs on the computer you scroll on. When you go for a walk, your workout app
+      tells Toll how far you went and the balance drops.
+      <strong>You never type a number in.</strong>
     </p>
   </div>
 </section>
@@ -722,27 +722,27 @@ html.js .rv.now{transition:none}
 <section class="sec sec--paper" id="why" aria-labelledby="why-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2 rv" id="why-h">You have deleted a blocker before.</h2>
+      <h2 class="h2 rv" id="why-h">You’ve deleted a blocker before.</h2>
     </div>
 
     <div class="reasons">
       <div class="reason rv">
-        <h3>There is no ignore button</h3>
-        <p>Every limit you have set had one tap that let you back in. That is why it stopped working by Wednesday. Toll has no such tap. You come back to Toll to unlock, and Toll only takes miles.</p>
+        <h3>No ignore button</h3>
+        <p>Every blocker you’ve quit had a button that let you straight back in. You pressed it. Toll doesn’t have one. The only way back in is miles.</p>
       </div>
       <div class="reason rv">
         <h3>You owe all of it</h3>
-        <p>Going a little over does not cost you a little. Half a mile of walking buys you nothing if you owe two. The balance clears at zero or it does not clear.</p>
+        <p>Owe two miles, walk one, and nothing opens. Toll doesn’t do partial credit. You pay the whole balance or you stay locked out.</p>
       </div>
       <div class="reason rv">
-        <h3>It does not take your word for it</h3>
-        <p>Distance comes from the workout app already on your wrist or in your pocket, read automatically. There is no box to type a number into, so there is nothing to fudge.</p>
+        <h3>You can’t just say you moved</h3>
+        <p>Toll reads the distance straight out of your workout app. There’s no box to type a number into. Nothing to round up.</p>
       </div>
     </div>
 
     <p class="aside rv">
-      If you already run, this is the easiest debt you will ever carry.
-      The miles were happening anyway. Now they buy something.
+      If you already run, you’re mostly paid up before you start.
+      A five mile run covers five miles of scrolling.
     </p>
   </div>
 </section>
@@ -751,25 +751,25 @@ html.js .rv.now{transition:none}
 <section class="sec" id="questions" aria-labelledby="q-h">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2 rv" id="q-h">Fair questions.</h2>
+      <h2 class="h2 rv" id="q-h">The parts you’re skeptical about.</h2>
     </div>
 
     <dl class="qa rv">
       <div>
         <dt>How does it know I actually moved?</dt>
-        <dd>It reads finished workouts from the app you already use and counts the distance. You connect it once. Walking, running, cycling, hiking and rowing all count, and you set the exchange rate yourself when you start.</dd>
+        <dd>It reads finished workouts out of whatever app you already use and counts the distance. You connect it once during setup. Walking, running, cycling, hiking and rowing all count. You pick how much a scrolled mile costs you in real ones.</dd>
       </div>
       <div>
         <dt>Can I cheat it?</dt>
-        <dd>If you are determined, yes. You can quit the app or wipe the machine, and we are not going to pretend otherwise. What you cannot do is talk yourself past it in the ten seconds where it actually matters. Toll removes the easy exit, not every exit.</dd>
+        <dd>Yes. You can quit Toll or wipe your machine, and we’re not going to pretend you can’t. What you can’t do is argue your way past it at 11pm, which is when you’d actually try. Those are the ten seconds Toll is built for.</dd>
       </div>
       <div>
         <dt>Is this just another blocker I delete in a week?</dt>
-        <dd>The ones you deleted failed for the same reason: ignoring them was free. Toll makes ignoring it cost something, and makes paying it something you probably wanted to do anyway. You set your own limit too, so you can pick a number you can live with instead of a strict one you resent by Wednesday.</dd>
+        <dd>Maybe. The ones you deleted were free to ignore, so you ignored them. Ignoring Toll means the apps stay shut. You set the limit yourself, so pick a number you’d actually keep.</dd>
       </div>
       <div>
         <dt>Where does my scrolling data go?</dt>
-        <dd>Nowhere. It stays on the device it happens on. The only thing that ever leaves is a read only check on your workout distance, and only after you connect an app yourself. We do not want your browsing history and we are not building anywhere to put it.</dd>
+        <dd>Nowhere. It stays on your machine. The one thing that leaves is a read only check on your workout distance. That only happens after you connect the app. We don’t want your browsing history. We’re not building anywhere to keep it.</dd>
       </div>
     </dl>
   </div>
@@ -782,9 +782,8 @@ html.js .rv.now{transition:none}
       <p class="eyebrow rv">Join</p>
       <h2 class="h2 rv" id="join-h">Get it the day it exists.</h2>
       <p class="lede rv">
-        Toll does not exist yet. Right now it is two high school seniors building it
-        between classes, and this page. No price and no launch date, and the list hears
-        both first.
+        Toll doesn’t exist yet. It’s two high school seniors, some evenings after class,
+        and this page. No price and no launch date. You’ll hear both before anyone else.
       </p>
 
       <div class="fwrap rv">
@@ -799,15 +798,15 @@ html.js .rv.now{transition:none}
           </div>
           <p class="f-msg" id="msg-join" role="alert"></p>
         </form>
-        <p class="fine f-note">One email when there is something to try. Nothing else, ever.</p>
+        <p class="fine f-note">One email when there’s something to try. That’s it.</p>
 
         <div class="f-done" tabindex="-1" hidden>
           <span class="tick" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>
           </span>
           <div>
-            <p class="done-t">You are on the list.</p>
-            <p>We will email you once there is something real to try.</p>
+            <p class="done-t">You’re on the list.</p>
+            <p>We’ll email you the day there’s a build. Nothing before that.</p>
           </div>
         </div>
       </div>
@@ -829,7 +828,7 @@ html.js .rv.now{transition:none}
       -->
     </div>
     <div class="foot-bot">
-      <p>Toll is in development and not available yet.</p>
+      <p>Toll isn’t built yet. There’s nothing to download.</p>
       <p>&copy; 2026 Toll</p>
     </div>
   </div>
@@ -929,15 +928,15 @@ html.js .rv.now{transition:none}
         if (locked) {
           setText(pillEl, 'Locked');
           if (pillEl.className !== 'pill is-locked') pillEl.className = 'pill is-locked';
-          setText(stateEl, 'The feed stopped. It stays stopped until the balance is zero.');
+          setText(stateEl, 'The feed stopped. It won’t move until you’ve paid all of it.');
         } else if (owed > 0.049) {
           setText(pillEl, 'Under limit');
           if (pillEl.className !== 'pill') pillEl.className = 'pill';
-          setText(stateEl, 'Every mile you scroll is a mile you owe.');
+          setText(stateEl, 'That’s what you owe so far.');
         } else {
-          setText(pillEl, 'Cleared');
+          setText(pillEl, 'Paid off');
           if (pillEl.className !== 'pill is-clear') pillEl.className = 'pill is-clear';
-          setText(stateEl, 'Nothing owed. Everything opens.');
+          setText(stateEl, 'Paid off. Everything opens.');
         }
       }
 
@@ -947,7 +946,7 @@ html.js .rv.now{transition:none}
         overlay.hidden = false;
         setText(lockAmt, fmt(owed) + ' mi to clear');
         paint();
-        if (live) live.textContent = 'Locked. ' + fmt(owed) + ' miles to clear. Nothing opens until the balance is zero.';
+        if (live) live.textContent = 'Locked. You owe ' + fmt(owed) + ' miles. Nothing opens until you’ve paid all of it.';
         /* preventScroll matters: below 960 the readout stacks under the feed, so
            a plain focus() would scroll the lock overlay straight off screen. */
         if (document.activeElement === feed && clearBtn.focus) {
@@ -970,7 +969,7 @@ html.js .rv.now{transition:none}
         setTimeout(function () { auto = false; lastTop = feed.scrollTop; }, 60);
 
         setText(hint, 'Scroll this feed');
-        if (live) live.textContent = 'Balance cleared. Everything opens again.';
+        if (live) live.textContent = 'Paid off. Everything opens again.';
         /* The button that was just pressed is now gone, so hand focus somewhere
            real rather than letting it fall to <body>. */
         if (hadFocus) { try { feed.focus({ preventScroll: true }); } catch (e) { feed.focus(); } }
@@ -1057,7 +1056,7 @@ html.js .rv.now{transition:none}
       paint();
       setText(pillEl, 'Under limit');
       pillEl.className = 'pill';
-      setText(stateEl, 'Nothing owed yet. Scroll and watch that change.');
+      setText(stateEl, 'You owe nothing yet. Start scrolling.');
       setText(hint, 'Scroll this feed');
 
       if ('IntersectionObserver' in window) {
@@ -1147,10 +1146,10 @@ html.js .rv.now{transition:none}
         entry.input.removeAttribute('aria-invalid');
         if (entry.msg) entry.msg.textContent = '';
 
-        if (!value) { fail('Enter your email address first.'); return; }
+        if (!value) { fail('Put your email in first.'); return; }
         /* type=email alone accepts "a@b", which is almost always a typo here. */
         if (!entry.input.checkValidity() || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(value)) {
-          fail('That does not look like an email address.');
+          fail('That doesn’t look like an email address.');
           return;
         }
 
@@ -1189,7 +1188,7 @@ html.js .rv.now{transition:none}
              message Formspree wrote for a human is worth repeating. */
           var reason = err && err.message ? String(err.message) : '';
           var usable = reason && reason.length < 120 && !/fetch|network|load failed/i.test(reason);
-          fail(usable ? reason : 'That did not send. Check your connection and try again.');
+          fail(usable ? reason : 'That didn’t send. Try again in a second.');
         });
       });
     });

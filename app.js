@@ -3,9 +3,9 @@
 
   var ENDPOINT = 'https://formspree.io/f/xpqvkgqn';
   var TIMEOUT = 15000;
-  var PX_PER_MILE = 12000;
-  var RIG_LIMIT = 1.0;
-  var RIG_PX_PER_MILE = 620;
+  var PX_PER_FURLONG = 1200;
+  var LINE_EVERY = 620;
+  var MAX_LINES = 5;
 
   var root = document.documentElement;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,130 +23,58 @@
 
   try {
 
-    function buildOdo(el) {
-      var value = el.getAttribute('data-value') || '0.00';
-      var cells = [];
-      el.textContent = '';
-      value.split('').forEach(function (ch) {
-        if (ch === '.') {
-          var dot = document.createElement('span');
-          dot.className = 'odo-dot';
-          dot.textContent = '.';
-          el.appendChild(dot);
-          return;
-        }
-        var cell = document.createElement('span');
-        cell.className = 'odo-cell';
-        var strip = document.createElement('span');
-        strip.className = 'odo-strip';
-        for (var d = 0; d <= 9; d++) {
-          var s = document.createElement('span');
-          s.textContent = String(d);
-          strip.appendChild(s);
-        }
-        cell.appendChild(strip);
-        el.appendChild(cell);
-        cells.push(strip);
-      });
-      el.__cells = cells;
-      el.__last = null;
-      return el;
+    var head = $('#head');
+    var lines = $('#lines');
+    var figHead = $('#figHead');
+    var figHeadSR = $('#figHeadSR');
+    var figHero = $('#figHero');
+    var figTotal = $('#figTotal');
+    var ledgerSR = $('#ledgerSR');
+    var serial = $('#serial');
+    var strike = $('.strike-t');
+
+    if (serial) {
+      var n = String(Math.floor(Math.random() * 900000) + 100000);
+      setText(serial, n);
     }
-
-    function writeOdo(el, text) {
-      if (!el || !el.__cells) return;
-      if (el.__last === text) return;
-      el.__last = text;
-      var digits = text.replace('.', '').split('');
-      el.__cells.forEach(function (strip, i) {
-        var d = parseInt(digits[i], 10);
-        if (isNaN(d)) d = 0;
-        strip.style.setProperty('--d', d);
-        if (!reduced) strip.style.transitionDelay = (i * 45) + 'ms';
-      });
-    }
-
-    var odoNav = buildOdo($('#odoNav'));
-    var odoHero = buildOdo($('#odoHero'));
-    var odoBill = buildOdo($('#odoBill'));
-    var odoBal = buildOdo($('#odoBal'));
-    var odoNavSR = $('#odoNavSR');
-
-    var revealables = $$('.reveal');
-    var wipes = $$('.wipe');
-
-    function playWipes(scope) {
-      $$('.wipe', scope).forEach(function (w, i) {
-        setTimeout(function () { w.classList.add('in'); }, reduced ? 0 : i * 90);
-      });
-    }
-
-    if (reduced || !('IntersectionObserver' in window)) {
-      revealables.forEach(function (el) { el.classList.add('in'); });
-      wipes.forEach(function (el) { el.classList.add('in'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-      revealables.forEach(function (el, i) {
-        el.style.setProperty('--i', i % 4);
-        io.observe(el);
-      });
-      wipes.forEach(function (el) { io.observe(el); });
-      setTimeout(function () {
-        revealables.concat(wipes).forEach(function (el) { el.classList.add('in'); });
-      }, 3200);
-    }
-
-    document.addEventListener('focusin', function (e) {
-      var block = e.target && e.target.closest ? e.target.closest('.reveal, .wipe') : null;
-      if (block && !block.classList.contains('in')) {
-        block.classList.add('now');
-        block.classList.add('in');
-      }
-    });
-
-    var nav = $('#nav');
-    var hero = $('#top');
-    var gate = $('#gate');
-    var gateOver = $('.gate-over');
-    var gateUnder = $('.gate-under');
-    var gateArm = $('#gateArm');
-    var gateFoot = $('#gateFoot');
-    var heroFill = $('#heroFill');
-    var trackSec = $('#how');
-    var trackFill = $('#trackFill');
-    var stops = $$('.stop');
-    var slab = $('.slab');
-    var bill = $('#join');
-    var footer = $('footer');
-
-    var darkZones = [hero, slab, gate, bill, footer].filter(Boolean);
 
     var travelled = 0;
     var lastY = window.pageYOffset;
     var settled = 0;
+    var posted = 0;
     var queued = false;
-    var lastMiles = '';
+    var shown = '';
 
-    function owedPx() {
+    function due() {
       return Math.max(0, Math.max(travelled, window.pageYOffset) - settled);
     }
 
-    function paintDistance(px) {
-      var miles = (px / PX_PER_MILE).toFixed(2);
-      if (miles !== lastMiles) {
-        lastMiles = miles;
-        writeOdo(odoNav, miles);
-        writeOdo(odoHero, miles);
-        writeOdo(odoBill, miles);
-        setText(odoNavSR, miles + ' miles owed');
+    function post(px) {
+      if (!lines) return;
+      var li = document.createElement('li');
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = lines.children.length ? 'Scrolled' : 'Page opened';
+      var d = document.createElement('span');
+      d.className = 'd';
+      var v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = '+' + (px / PX_PER_FURLONG).toFixed(2);
+      li.appendChild(k); li.appendChild(d); li.appendChild(v);
+      lines.appendChild(li);
+      while (lines.children.length > MAX_LINES) lines.removeChild(lines.firstChild);
+    }
+
+    function paint(px) {
+      var f = (px / PX_PER_FURLONG).toFixed(1);
+      if (f !== shown) {
+        shown = f;
+        setText(figHead, f);
+        setText(figHero, f);
+        setText(figTotal, f);
+        setText(figHeadSR, f + ' furlongs due');
+        setText(ledgerSR, 'This page is counting how far you scroll. So far: ' + f + ' furlongs.');
       }
-      if (heroFill) heroFill.style.setProperty('--p', clamp(px / PX_PER_MILE, 0, 1).toFixed(3));
     }
 
     function frame() {
@@ -155,200 +83,41 @@
       travelled += Math.abs(y - lastY);
       lastY = y;
 
-      if (nav) {
-        nav.classList.toggle('stuck', y > 8);
-        var onInk = darkZones.some(function (z) {
-          var b = z.getBoundingClientRect();
-          return b.top <= 32 && b.bottom > 32;
-        });
-        nav.classList.toggle('on-ink', onInk);
-      }
+      if (head) head.classList.toggle('stuck', y > 6);
 
-      paintDistance(owedPx());
-
-      if (trackSec && trackFill) {
-        var tb = trackSec.getBoundingClientRect();
-        var tp = clamp((window.innerHeight * 0.8 - tb.top) / (tb.height * 0.72), 0, 1);
-        trackFill.style.setProperty('--p', tp.toFixed(3));
-        stops.forEach(function (s, i) {
-          s.classList.toggle('live', tp >= (i + 0.55) / 3);
-        });
+      var d = due();
+      while (d - posted >= LINE_EVERY) {
+        posted += LINE_EVERY;
+        post(LINE_EVERY);
       }
-
-      if (gate && !reduced) {
-        var gb = gate.getBoundingClientRect();
-        var span = gb.height - window.innerHeight;
-        var p = span > 0 ? clamp(-gb.top / span, 0, 1) : 0;
-        var close = clamp(p / 0.62, 0, 1);
-        var drop = close < 0.5 ? 2 * close * close : 1 - Math.pow(-2 * close + 2, 2) / 2;
-        gateOver.style.setProperty('--ga', (-17 + 17 * drop).toFixed(2) + 'vh');
-        gateUnder.style.setProperty('--gb', (17 - 17 * drop).toFixed(2) + 'vh');
-        gateArm.style.setProperty('--gs', drop.toFixed(3));
-        gateFoot.style.setProperty('--gf', drop > 0.985 ? 1 : 0);
-      }
+      paint(d);
     }
 
     window.addEventListener('scroll', function () {
       if (!queued) { queued = true; requestAnimationFrame(frame); }
     }, { passive: true });
+
+    post(0);
+    paint(0);
     frame();
-    paintDistance(0);
 
-    var rig = $('.rig');
-    var feed = $('#feed');
-
-    if (rig && feed) {
-      var owed = 0;
-      var feedLast = 0;
-      var locked = false;
-      var scripted = false;
-      var played = false;
-
-      var ladder = $('#ladderFill');
-      var rigState = $('#rigState');
-      var rigNote = $('#rigNote');
-      var shutter = $('#shutter');
-      var shutterAmt = $('#shutterAmt');
-      var payBtn = $('#payBtn');
-      var rigCta = $('#rigCta');
-      var rigLive = $('#rigLive');
-      var feedCue = $('#feedCue');
-      var balSR = $('#balSR');
-
-      var fmt = function (n) { return n.toFixed(1); };
-
-      function paintRig() {
-        var s = fmt(owed);
-        writeOdo(odoBal, s);
-        setText(balSR, s + ' miles owed');
-        ladder.style.width = clamp(owed / RIG_LIMIT, 0, 1) * 100 + '%';
-        if (locked) {
-          setText(rigState, 'Locked');
-          setText(rigNote, 'The feed stopped. It won’t move until you’ve paid all of it.');
-        } else if (owed > 0.049) {
-          setText(rigState, 'Under limit');
-          setText(rigNote, 'That’s what you owe so far.');
-        } else {
-          setText(rigState, 'Clear');
-          setText(rigNote, 'You owe nothing yet. Scroll the feed.');
-        }
-      }
-
-      function lock() {
-        locked = true;
-        rig.classList.add('locked');
-        shutter.hidden = false;
-        setText(shutterAmt, fmt(owed) + ' mi to clear');
-        paintRig();
-        if (rigLive) rigLive.textContent = 'Locked. You owe ' + fmt(owed) + ' miles. Nothing opens until you’ve paid all of it.';
-        if (document.activeElement === feed) focusQuiet(payBtn);
-      }
-
-      function pay() {
-        var from = owed;
-        var hadFocus = document.activeElement === payBtn;
-        locked = false;
-        rig.classList.remove('locked');
-        shutter.hidden = true;
-
-        scripted = true;
-        feed.scrollTop = 0;
-        feedLast = 0;
-        setTimeout(function () { scripted = false; feedLast = feed.scrollTop; }, 60);
-
-        setText(feedCue, 'Scroll here');
-        if (rigLive) rigLive.textContent = 'Paid off. Everything opens again.';
-        if (hadFocus) focusQuiet(feed);
-
-        if (reduced) { owed = 0; paintRig(); return; }
-
-        var start = null;
-        requestAnimationFrame(function step(now) {
-          if (start === null) start = now;
-          var p = clamp((now - start) / 700, 0, 1);
-          owed = from * Math.pow(1 - p, 3);
-          paintRig();
-          if (p < 1) requestAnimationFrame(step); else { owed = 0; paintRig(); }
-        });
-      }
-
-      function selfPlay() {
-        if (played) return;
-        played = true;
-
-        if (reduced) {
-          owed = RIG_LIMIT;
-          feed.scrollTop = Math.min(feed.scrollHeight - feed.clientHeight, RIG_LIMIT * RIG_PX_PER_MILE);
-          feedLast = feed.scrollTop;
-          lock();
-          return;
-        }
-
-        scripted = true;
-        rig.classList.add('busy');
-        var from = feed.scrollTop;
-        var to = Math.min(feed.scrollHeight - feed.clientHeight, from + RIG_LIMIT * RIG_PX_PER_MILE);
-        var start = null;
-
-        requestAnimationFrame(function step(now) {
-          if (start === null) start = now;
-          var p = clamp((now - start) / 2000, 0, 1);
-          var e = 1 - Math.pow(1 - p, 3);
-          owed = RIG_LIMIT * e;
-          feed.scrollTop = from + (to - from) * e;
-          feedLast = feed.scrollTop;
-          paintRig();
-          if (p < 1) { requestAnimationFrame(step); return; }
-          scripted = false;
-          rig.classList.remove('busy');
-          owed = RIG_LIMIT;
-          lock();
-        });
-      }
-
-      feed.addEventListener('scroll', function () {
-        if (scripted || locked) { feedLast = feed.scrollTop; return; }
-        var top = feed.scrollTop;
-        owed += Math.abs(top - feedLast) / RIG_PX_PER_MILE;
-        feedLast = top;
-        if (owed >= RIG_LIMIT) { owed = RIG_LIMIT; lock(); return; }
-        paintRig();
-      }, { passive: true });
-
-      payBtn.addEventListener('click', pay);
-      feed.addEventListener('focus', selfPlay);
-
-      if (rigCta) {
-        rigCta.addEventListener('click', function (e) {
-          e.preventDefault();
-          var dest = $('#join');
-          var target = $('#email-join');
-          if (dest) dest.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-          setTimeout(function () {
-            focusQuiet(target && !target.form.hidden ? target : $('#join .done'));
-          }, reduced ? 0 : 700);
-        });
-      }
-
-      feedLast = feed.scrollTop;
-      paintRig();
-      setText(feedCue, 'Scroll here');
-
-      if ('IntersectionObserver' in window) {
-        var rigObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            rigObserver.disconnect();
-            setTimeout(selfPlay, 320);
-          });
-        }, { threshold: 0.4 });
-        rigObserver.observe(rig);
+    if (strike) {
+      if (reduced || !('IntersectionObserver' in window)) {
+        strike.classList.add('in');
       } else {
-        selfPlay();
+        var so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            so.unobserve(e.target);
+          });
+        }, { threshold: 0.6 });
+        so.observe(strike);
+        setTimeout(function () { strike.classList.add('in'); }, 3000);
       }
     }
 
-    $$('.acc-q').forEach(function (btn) {
+    $$('.clause-q').forEach(function (btn) {
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
       if (!panel) return;
       var inner = panel.firstElementChild;
@@ -372,28 +141,28 @@
 
     var forms = [];
 
-    function markDone(entry, moveFocus) {
+    function markPaid(entry, moveFocus) {
       entry.form.hidden = true;
-      if (entry.note) entry.note.hidden = true;
+      if (entry.fine) entry.fine.hidden = true;
       if (entry.msg) entry.msg.textContent = '';
-      if (entry.done) {
-        entry.done.hidden = false;
-        if (moveFocus) entry.done.focus();
+      if (entry.paid) {
+        entry.paid.hidden = false;
+        if (moveFocus) entry.paid.focus();
       }
     }
 
-    function clearBalance() {
-      var from = owedPx();
+    function zero() {
+      var from = due();
       if (from <= 0) { settled = travelled; return; }
-      if (reduced) { settled = Math.max(travelled, window.pageYOffset); paintDistance(0); return; }
+      if (reduced) { settled = Math.max(travelled, window.pageYOffset); paint(0); return; }
       var start = null;
       requestAnimationFrame(function step(now) {
         if (start === null) start = now;
-        var p = clamp((now - start) / 1200, 0, 1);
-        paintDistance(from * Math.pow(1 - p, 3));
+        var p = clamp((now - start) / 1000, 0, 1);
+        paint(from * Math.pow(1 - p, 3));
         if (p < 1) { requestAnimationFrame(step); return; }
         settled = Math.max(travelled, window.pageYOffset);
-        paintDistance(0);
+        paint(0);
       });
     }
 
@@ -405,17 +174,16 @@
         submit: $('button[type="submit"]', form),
         pot: $('.pot', form),
         msg: $('.msg', scope),
-        note: $('.note', scope),
-        done: $('.done', scope)
+        fine: $('.fine', scope),
+        paid: $('.paid', scope)
       };
-      var label = entry.submit ? entry.submit.getAttribute('data-label') : 'Join the waitlist';
+      var label = entry.submit ? entry.submit.getAttribute('data-label') : 'Settle up';
       var sending = false;
       forms.push(entry);
 
       function fail(text) {
         if (entry.msg) entry.msg.textContent = text;
         if (entry.input) {
-          entry.input.classList.add('bad');
           form.classList.add('bad');
           entry.input.setAttribute('aria-invalid', 'true');
           entry.input.focus();
@@ -426,10 +194,7 @@
         sending = on;
         if (!entry.submit) return;
         entry.submit.disabled = on;
-        entry.submit.innerHTML = '';
-        var text = document.createElement('span');
-        text.textContent = on ? 'Sending' : label;
-        entry.submit.appendChild(text);
+        entry.submit.textContent = on ? 'Sending' : label;
         if (on) {
           var ring = document.createElement('span');
           ring.className = 'spin';
@@ -440,7 +205,6 @@
 
       if (entry.input) {
         entry.input.addEventListener('input', function () {
-          entry.input.classList.remove('bad');
           form.classList.remove('bad');
           entry.input.removeAttribute('aria-invalid');
           if (entry.msg) entry.msg.textContent = '';
@@ -455,7 +219,6 @@
 
         var value = entry.input.value.trim();
         entry.input.value = value;
-        entry.input.classList.remove('bad');
         form.classList.remove('bad');
         entry.input.removeAttribute('aria-invalid');
         if (entry.msg) entry.msg.textContent = '';
@@ -470,7 +233,7 @@
 
         var aborter = new AbortController();
         var timer = setTimeout(function () { aborter.abort(); }, TIMEOUT);
-        var payload = { email: value, _subject: 'New Toll waitlist signup' };
+        var payload = { email: value, _subject: 'New Furlong waitlist signup' };
         if (entry.pot && entry.pot.value) payload._gotcha = entry.pot.value;
 
         fetch(ENDPOINT, {
@@ -487,8 +250,8 @@
         }).then(function () {
           clearTimeout(timer);
           busy(false);
-          forms.forEach(function (other) { markDone(other, other === entry); });
-          clearBalance();
+          forms.forEach(function (other) { markPaid(other, other === entry); });
+          zero();
         }).catch(function (err) {
           clearTimeout(timer);
           busy(false);
@@ -505,6 +268,6 @@
 
   } catch (err) {
     root.className = root.className.replace(/\bjs\b/, '');
-    if (window.console) console.error('[toll]', err);
+    if (window.console) console.error('[furlong]', err);
   }
 })();

@@ -1,7 +1,10 @@
-# Toll
+# Furlong
 
-Landing page and waitlist for Toll, a screen-time blocker that turns the distance you
-scroll into a debt you clear by covering that distance for real.
+Landing page and waitlist for Furlong, a screen-time blocker that counts the distance
+you scroll and charges it back in distance you move.
+
+The repo and the Vercel project are still named `toll`, an earlier working name. Only
+the product name changed; renaming the repo and the deploy URL is a separate job.
 
 ## Stack
 
@@ -10,14 +13,14 @@ any third party. Deploys to Vercel with no configuration.
 
 ```
 index.html            markup
-styles.css            tokens, layout, components, embedded display faces
-app.js                scroll instrument, odometer, demo rig, waitlist forms
+styles.css            tokens, layout, components, embedded type
+app.js                the ledger, the accordion, the waitlist forms
 og.png                1200x630 social card
 apple-touch-icon.png  180x180 iOS home screen icon
 ```
 
-Serve the folder over HTTP to work on it locally. Opening `index.html` from the
-filesystem will not resolve the root-relative asset paths.
+Serve over HTTP to work on it locally. Opening `index.html` from the filesystem will not
+resolve the root-relative asset paths.
 
 ```
 python3 -m http.server 8000
@@ -33,29 +36,26 @@ form natively, so an address is never lost.
 
 ## Before deploying
 
-Replace `yourdomain.com` in the four tags marked in the `<head>` of `index.html`
-(`canonical`, `og:url`, `og:image`, `twitter:image`). Social previews stay broken until
-this is done.
+Replace `yourdomain.com` in the four tags in the `<head>` of `index.html` (`canonical`,
+`og:url`, `og:image`, `twitter:image`). Social previews stay broken until this is done.
 
-## Identity
+## The idea
 
-The mark is a barrier arm resting above a post. It reads as a T at favicon size, carries
-an open state (arm rotated up) used on hover, on the accordion, and on waitlist success,
-and appears at page scale as the bar that seals the lock section. One geometry, four jobs.
+The page is a receipt. Line items post as you scroll, the figure climbs, and the total
+at the bottom is what this visit cost you. Signing up zeroes it.
 
-Display type is Archivo at weight 800, width 115, set in caps with tight tracking. A
-lighter cut carries labels and numerals. Both are subset to Basic Latin, pinned to a
-single instance, and embedded in `styles.css`.
+`PX_PER_FURLONG` in `app.js` is a declared rate, printed in the footer, not a physical
+measurement. A furlong is 220 yards; 1,200 px of scrolling is billed as one. A full read
+of the page comes to roughly 2.2 fur.
 
-Colour is paper, ink, and one signal. The signal means a balance you owe and nothing
-else. It ships in two tints because no single value clears 4.5:1 on both grounds.
+## Design
 
-## Motion
+Thermal receipt stock, which is a cool grey-green rather than warm cream. Ink is a soft
+charcoal, never true black, because thermal print never is. One accent, a desaturated
+plum, used only on the total and the strike rule.
 
-One `requestAnimationFrame` loop reads scroll position once per frame and drives the
-odometer, the nav inversion, the loop track, and the gate. Everything else is CSS
-transitions triggered by `IntersectionObserver`.
+One typeface. Archivo at 400 and 600, with tabular figures everywhere so columns align
+without needing a monospace. Both weights subset to Basic Latin and embedded.
 
-Under `prefers-reduced-motion` the gate section becomes static, line wipes and reveals
-resolve immediately, the odometer snaps instead of rolling, and the demo shows its locked
-state without animating into it.
+The only motion is a line item printing, a rule drawing under the one large statement,
+and the total counting down when you settle. Nothing fades in.

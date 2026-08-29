@@ -42,21 +42,6 @@ zero for the life of the page. A scrolled mile is defined here as 1,200 px of sc
 travel, which puts a full read of this page at about one mile. Travel accumulates in
 both directions, so scrolling back up adds to it.
 
-## Before deploying
-
-The `<head>` carries no canonical or social image URLs, because those have to be
-absolute and the deploy URL was not known when this was written. Once it is, add these
-four lines and `og.png` will start showing up in link previews:
-
-```html
-<link rel="canonical" href="https://YOURDOMAIN/">
-<meta property="og:url" content="https://YOURDOMAIN/">
-<meta property="og:image" content="https://YOURDOMAIN/og.png">
-<meta name="twitter:image" content="https://YOURDOMAIN/og.png">
-```
-
-Change `twitter:card` from `summary` to `summary_large_image` at the same time.
-
 ## Design
 
 Warm off-white paper, `#FAFAF8`. Ink is `#1A1A1A`, never true black. Secondary text is

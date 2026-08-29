@@ -1,10 +1,7 @@
-# Furlong
+# Toll
 
-Landing page and waitlist for Furlong, a screen-time blocker that counts the distance
-you scroll and charges it back in distance you move.
-
-The repo and the Vercel project are still named `toll`, an earlier working name. Only
-the product name changed; renaming the repo and the deploy URL is a separate job.
+Landing page and waitlist for Toll, which counts how far you scroll and makes you
+cover the same distance in real life before your apps open again.
 
 ## Stack
 
@@ -14,7 +11,7 @@ any third party. Deploys to Vercel with no configuration.
 ```
 index.html            markup
 styles.css            tokens, layout, components, embedded type
-app.js                the ledger, the accordion, the waitlist forms
+app.js                the scroll counter and the waitlist forms
 og.png                1200x630 social card
 apple-touch-icon.png  180x180 iOS home screen icon
 ```
@@ -31,31 +28,47 @@ python3 -m http.server 8000
 Submissions post to Formspree. The endpoint appears in three places and must be changed
 together: the `action` on both forms in `index.html`, and `ENDPOINT` in `app.js`.
 
+Both forms share one state. A successful submit on either replaces both with the
+confirmation, so someone who signs up in the hero is not asked again at the bottom.
+
 Without `fetch` or `AbortController` the handler stands aside and the browser posts the
 form natively, so an address is never lost.
 
+## The counter
+
+`PX_PER_MILE` in `app.js` is a declared rate, not a physical measurement. One pixel of
+screen is roughly four ten-thousandths of an inch, so an honest mile counter would read
+zero for the life of the page. A scrolled mile is defined here as 1,200 px of scroll
+travel, which puts a full read of this page at about one mile. Travel accumulates in
+both directions, so scrolling back up adds to it.
+
 ## Before deploying
 
-Replace `yourdomain.com` in the four tags in the `<head>` of `index.html` (`canonical`,
-`og:url`, `og:image`, `twitter:image`). Social previews stay broken until this is done.
+The `<head>` carries no canonical or social image URLs, because those have to be
+absolute and the deploy URL was not known when this was written. Once it is, add these
+four lines and `og.png` will start showing up in link previews:
 
-## The idea
+```html
+<link rel="canonical" href="https://YOURDOMAIN/">
+<meta property="og:url" content="https://YOURDOMAIN/">
+<meta property="og:image" content="https://YOURDOMAIN/og.png">
+<meta name="twitter:image" content="https://YOURDOMAIN/og.png">
+```
 
-The page is a receipt. Line items post as you scroll, the figure climbs, and the total
-at the bottom is what this visit cost you. Signing up zeroes it.
-
-`PX_PER_FURLONG` in `app.js` is a declared rate, printed in the footer, not a physical
-measurement. A furlong is 220 yards; 1,200 px of scrolling is billed as one. A full read
-of the page comes to roughly 2.2 fur.
+Change `twitter:card` from `summary` to `summary_large_image` at the same time.
 
 ## Design
 
-Thermal receipt stock, which is a cool grey-green rather than warm cream. Ink is a soft
-charcoal, never true black, because thermal print never is. One accent, a desaturated
-plum, used only on the total and the strike rule.
+Warm off-white paper, `#FAFAF8`. Ink is `#1A1A1A`, never true black. Secondary text is
+`#6B6B6B`. One accent, a printed ink blue, used only on the live counter number and the
+submit button.
 
-One typeface. Archivo at 400 and 600, with tabular figures everywhere so columns align
-without needing a monospace. Both weights subset to Basic Latin and embedded.
+One typeface. Archivo at 400 and 600, subset to Basic Latin plus the punctuation the
+copy actually uses, and embedded so there is no second request and no flash of fallback
+type. Tabular lining figures on the counter so the number does not change width as it
+climbs.
 
-The only motion is a line item printing, a rule drawing under the one large statement,
-and the total counting down when you settle. Nothing fades in.
+The content column is 680 px and sits left of centre in a wider page. Hierarchy comes
+from size, weight and vertical space. No cards, borders, icons, gradients or shadows.
+
+The counter is the only thing on the page that moves.

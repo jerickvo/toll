@@ -4,28 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#E9EAE5">
+<meta name="theme-color" content="#FAFAF8">
 <meta name="robots" content="index, follow">
 
-<title>Furlong · Your scrolling, itemized</title>
-<meta name="description" content="Furlong counts the distance you scroll and charges it back in distance you move. Nothing opens until it's clear.">
+<title>Toll</title>
+<meta name="description" content="Toll counts how far you scroll and makes you cover the same distance in real life before your apps open again.">
 
-<link rel="canonical" href="https://yourdomain.com/">
-<meta property="og:url" content="https://yourdomain.com/">
-<meta property="og:image" content="https://yourdomain.com/og.png">
-<meta name="twitter:image" content="https://yourdomain.com/og.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Furlong">
-<meta property="og:title" content="Furlong · Your scrolling, itemized">
-<meta property="og:description" content="It counts the distance you scroll and charges it back in distance you move.">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Furlong. Your scrolling, itemized.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Furlong · Your scrolling, itemized">
-<meta name="twitter:description" content="It counts the distance you scroll and charges it back in distance you move.">
+<meta property="og:site_name" content="Toll">
+<meta property="og:title" content="Toll">
+<meta property="og:description" content="Toll counts how far you scroll and makes you cover the same distance in real life before your apps open again.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Toll">
+<meta name="twitter:description" content="Toll counts how far you scroll and makes you cover the same distance in real life before your apps open again.">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E9EAE5'/%3E%3Cg fill='%232A2D2B'%3E%3Crect x='8' y='5' width='15' height='4'/%3E%3Crect x='8' y='5' width='4' height='17'/%3E%3Crect x='8' y='12' width='11' height='4'/%3E%3Crect x='5' y='25' width='22' height='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAFAF8'/%3E%3Cpath d='M6 7h20v4h-8v18h-4V11H6z' fill='%231A1A1A'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -33,147 +26,75 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="strip">
-<header class="head" id="head">
-  <div class="tape">
-    <a class="brand" href="#top">Furlong</a>
-    <p class="running" id="running">
-      <span class="running-k">Due</span>
-      <span class="fig" id="figHead">0.0</span>
-      <span class="running-u">fur</span>
-      <span class="sr" id="figHeadSR">0.0 furlongs due</span>
-    </p>
-    <a class="act act-sm" href="#settle">Settle up</a>
-  </div>
-</header>
+<div class="page">
+<main class="col" id="main">
 
-<main id="main" tabindex="-1">
+  <section class="hero">
+    <h1 class="wordmark">Toll</h1>
 
-<section class="open" id="top" aria-labelledby="h1">
-  <div class="tape">
-    <p class="stamp-line">Receipt · No. <span id="serial">000000</span></p>
-    <h1 id="h1">Your scrolling,<br>itemized.</h1>
+    <p class="meter">You&rsquo;ve scrolled <span class="meter-v"><span class="meter-n" id="miles">0.0</span> <span class="meter-u">miles</span></span> reading this page.</p>
 
-    <div class="ledger" aria-hidden="true">
-      <ol class="lines" id="lines"></ol>
-      <p class="rule"></p>
-      <p class="due">
-        <span class="due-k">Due</span>
-        <span class="due-dots"></span>
-        <span class="fig fig-lg" id="figHero">0.0</span>
-        <span class="due-u">fur</span>
-      </p>
+    <p class="lede">Toll counts how far you scroll and makes you cover the same distance in real life before your apps open again.</p>
+
+    <form class="form" action="https://formspree.io/f/xpqvkgqn" method="post" novalidate>
+      <div class="row">
+        <label class="vh" for="email-hero">Email address</label>
+        <input class="in" id="email-hero" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false" required>
+        <button class="btn" type="submit">Join waitlist</button>
+      </div>
+      <input class="vh" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="sec" aria-labelledby="how">
+    <h2 class="label" id="how">How it works</h2>
+    <div class="item">
+      <h3>It counts scroll distance.</h3>
+      <p>Every app, all day, in the background.</p>
     </div>
-    <p class="sr" id="ledgerSR">This page is counting how far you scroll. So far: 0.0 furlongs.</p>
-
-    <p class="lede">Furlong counts the distance you scroll and charges it back in distance you move. Nothing opens until it's clear.</p>
-
-    <div class="settle-block">
-      <form class="settle" data-waitlist action="https://formspree.io/f/xpqvkgqn" method="POST" novalidate>
-        <label class="sr" for="email-top">Email address</label>
-        <input class="field" type="email" id="email-top" name="email" required
-               placeholder="you@email.com" autocomplete="email" spellcheck="false" aria-describedby="msg-top">
-        <input class="pot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="act" type="submit" data-label="Settle up">Settle up</button>
-      </form>
-      <p class="msg" id="msg-top" role="alert"></p>
-      <p class="fine">Waitlist. One email when there's something to try.</p>
-      <div class="paid" tabindex="-1" hidden>
-        <p class="paid-t">Paid</p>
-        <p>You're on the list. One email when there's something to try.</p>
-      </div>
+    <div class="item">
+      <h3>You set the exchange rate.</h3>
+      <p>Ten scrolled miles might cost you one real one. You pick the number.</p>
     </div>
-  </div>
-</section>
-
-<section class="counted" id="counted" aria-labelledby="counted-h">
-  <div class="tape">
-    <h2 class="eyebrow" id="counted-h">What gets counted</h2>
-    <dl class="items">
-      <div><dt>Scroll distance</dt><dd>Measured, always</dd></div>
-      <div><dt>Your rate</dt><dd>You set it</dd></div>
-      <div><dt>The apps you scroll</dt><dd>Held until clear</dd></div>
-      <div><dt>Distance you move</dt><dd>Read from your workout app</dd></div>
-    </dl>
-    <p class="note">You never type a number in. It reads finished workouts out of whatever app you already use, and takes the balance down.</p>
-  </div>
-</section>
-
-<section class="strike" id="strike" aria-labelledby="strike-h">
-  <div class="tape">
-    <p class="strike-t" id="strike-h"><span class="ln"><span>No partial</span></span><span class="ln"><span>payments.</span></span></p>
-    <p class="strike-p">Go a little over and you owe a little more. Cover half and nothing opens. It clears at zero or it doesn't clear.</p>
-  </div>
-</section>
-
-<section class="terms" id="terms" aria-labelledby="terms-h">
-  <div class="tape">
-    <h2 class="eyebrow" id="terms-h">Terms</h2>
-    <div class="clauses">
-      <div class="clause">
-        <h3><button class="clause-q" type="button" aria-expanded="false" aria-controls="c1" id="q1">
-          <span class="clause-n">01</span><span class="clause-t">How it knows you moved</span><span class="clause-x" aria-hidden="true"></span>
-        </button></h3>
-        <div class="clause-a" id="c1" role="region" aria-labelledby="q1"><p>It reads finished workouts out of whatever app you already use and counts the distance. You connect it once during setup. Walking, running, cycling, hiking and rowing all count, and you pick what a scrolled furlong costs you in real ones.</p></div>
-      </div>
-      <div class="clause">
-        <h3><button class="clause-q" type="button" aria-expanded="false" aria-controls="c2" id="q2">
-          <span class="clause-n">02</span><span class="clause-t">Whether you can cheat it</span><span class="clause-x" aria-hidden="true"></span>
-        </button></h3>
-        <div class="clause-a" id="c2" role="region" aria-labelledby="q2"><p>Yes. You can quit it or wipe your machine, and we're not going to pretend you can't. What you can't do is argue your way past it at 11pm, which is when you'd actually try.</p></div>
-      </div>
-      <div class="clause">
-        <h3><button class="clause-q" type="button" aria-expanded="false" aria-controls="c3" id="q3">
-          <span class="clause-n">03</span><span class="clause-t">Why this one holds</span><span class="clause-x" aria-hidden="true"></span>
-        </button></h3>
-        <div class="clause-a" id="c3" role="region" aria-labelledby="q3"><p>The blockers you deleted were free to ignore, so you ignored them. Ignoring this one means the apps stay shut. You set the limit yourself, so pick a number you'd actually keep.</p></div>
-      </div>
-      <div class="clause">
-        <h3><button class="clause-q" type="button" aria-expanded="false" aria-controls="c4" id="q4">
-          <span class="clause-n">04</span><span class="clause-t">Where the data goes</span><span class="clause-x" aria-hidden="true"></span>
-        </button></h3>
-        <div class="clause-a" id="c4" role="region" aria-labelledby="q4"><p>Nowhere. It stays on your machine. The one thing that leaves is a read only check on your workout distance, and that only happens after you connect the app.</p></div>
-      </div>
+    <div class="item">
+      <h3>Nothing opens until the balance hits zero.</h3>
+      <p>Movement is read from the workout app you already use, so you never log anything by hand.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="total" id="settle" aria-labelledby="total-h">
-  <div class="tape">
-    <p class="eyebrow">Total</p>
-    <p class="total-fig" aria-hidden="true"><span class="fig" id="figTotal">0.0</span><span class="total-u">fur</span></p>
-    <p class="total-say">You ran that up reading this page.</p>
-    <h2 class="total-h" id="total-h">Settle up.</h2>
-    <div class="settle-block">
-      <form class="settle" data-waitlist action="https://formspree.io/f/xpqvkgqn" method="POST" novalidate>
-        <label class="sr" for="email-end">Email address</label>
-        <input class="field" type="email" id="email-end" name="email" required
-               placeholder="you@email.com" autocomplete="email" spellcheck="false" aria-describedby="msg-end">
-        <input class="pot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="act" type="submit" data-label="Settle up">Settle up</button>
-      </form>
-      <p class="msg" id="msg-end" role="alert"></p>
-      <p class="fine">Furlong isn't built yet. No price, no date. You'll hear both before anyone else.</p>
-      <div class="paid" tabindex="-1" hidden>
-        <p class="paid-t">Paid</p>
-        <p>You're on the list. One email when there's something to try.</p>
-      </div>
+  <section class="sec" aria-labelledby="questions">
+    <h2 class="label" id="questions">Questions</h2>
+    <div class="item">
+      <h3>Can I cheat it?</h3>
+      <p>Yes. You can uninstall it or reset your machine. It adds friction, it isn&rsquo;t a lock.</p>
     </div>
-  </div>
-</section>
+    <div class="item">
+      <h3>What counts as movement?</h3>
+      <p>Walking, running, cycling, hiking, rowing. Read from whatever workout app you already use.</p>
+    </div>
+    <div class="item">
+      <h3>Where does my data go?</h3>
+      <p>It stays on your machine. The only thing that leaves is a read-only check of your workout distance, and only after you connect the app.</p>
+    </div>
+  </section>
+
+  <section class="sec close">
+    <form class="form" action="https://formspree.io/f/xpqvkgqn" method="post" novalidate>
+      <div class="row">
+        <label class="vh" for="email-close">Email address</label>
+        <input class="in" id="email-close" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" spellcheck="false" required>
+        <button class="btn" type="submit">Join waitlist</button>
+      </div>
+      <input class="vh" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg" role="status"></p>
+    </form>
+    <p class="note">Toll isn&rsquo;t built yet. One email when there&rsquo;s something to try.</p>
+  </section>
 
 </main>
 
-<footer>
-  <div class="tape">
-    <p class="perf" aria-hidden="true"></p>
-    <div class="foot">
-      <span class="brand">Furlong</span>
-      <p>1 fur = 220 yd = 1,200 px scrolled. Counted here, stored nowhere.</p>
-      <p>&copy; 2026</p>
-    </div>
-  </div>
-</footer>
+<footer class="col foot">Toll, &copy; 2026.</footer>
 </div>
 
 <script src="/app.js" defer></script>

@@ -126,6 +126,26 @@ body {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
 }
+.meter-n .dg {
+  position: relative;
+  display: inline-block;
+  /* The window is the figure band, not the line box, so a digit on its way
+     out disappears at the top of the numerals rather than up in the leading.
+     Measured off Archivo: ink runs 0.1875em below the cell top to 0.2208em
+     above its bottom, at every size, because the cell is 1.1em tall. */
+  clip-path: inset(0.16em 0 0.19em 0);
+}
+.meter-n .dgc {
+  /* Inline-block, not block: a block box here makes innerText and the
+     accessible name read the figure as separate lines rather than "0.3". */
+  display: inline-block;
+}
+.meter-n .dgc-out {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 .meter-u {
   font-size: 0.62em;
   font-weight: 500;
@@ -245,7 +265,6 @@ body {
   letter-spacing: 0.005em;
   padding: 12px 18px 13px;
   cursor: pointer;
-  transition: background-color 120ms linear;
 }
 .btn:hover { background: #213D75; }
 .btn[disabled] { cursor: default; opacity: 0.55; }
@@ -269,22 +288,79 @@ body {
   margin-top: 0;
 }
 
+.form.settling {
+  display: grid;
+}
+.form.settling > .row,
+.form.settling > .msg {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.form.settling > .msg {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.form.settled > .msg {
+  opacity: 1;
+  transform: none;
+}
+.form.settled > .row {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* focus */
 
-:focus:not(:focus-visible) { outline: none; }
-:focus-visible {
-  outline: 2px solid var(--accent);
+a, button, input, .msg {
+  outline: 2px solid transparent;
   outline-offset: 3px;
-  border-radius: 2px;
 }
-.in:focus-visible {
-  outline-offset: 5px;
-  border-bottom-color: var(--ink);
+.in { outline-offset: 5px; }
+.msg { outline-offset: 6px; }
+
+:focus-visible { outline-color: var(--accent); }
+.in:focus-visible { border-bottom-color: var(--ink); }
+
+/* motion
+   Four things move on this page and they all live here: the counter digit,
+   the button under the pointer, the form as it becomes the confirmation, and
+   the focus ring arriving. Nothing is triggered by scroll position. */
+
+@media (prefers-reduced-motion: no-preference) {
+  a, input, .msg {
+    transition: outline-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .in {
+    transition:
+      outline-color 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-bottom-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn {
+    transition:
+      outline-color 120ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 120ms linear,
+      transform 80ms ease-out;
+  }
+  .btn:active:not([disabled]) { transform: scale(0.98); }
+
+  .meter-n .dgc-in  { animation: roll-in 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  .meter-n .dgc-out { animation: roll-out 180ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+  /* On the end state, not the start state: a transition declared alongside
+     the start state would ease into it instead of jumping to it. */
+  .form.settled > .row {
+    transition: opacity 250ms ease-out, visibility 250ms;
+  }
+  .form.settled > .msg {
+    transition: opacity 250ms ease-out, transform 250ms ease-out;
+  }
 }
-.msg:focus-visible { outline-offset: 6px; }
+
+@keyframes roll-in  { from { transform: translateY(1em); } }
+@keyframes roll-out { to   { transform: translateY(-1em); } }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 1ms !important; }
+  .meter-n .dgc-out { display: none; }
 }
 
 @media (forced-colors: active) {

@@ -8,9 +8,14 @@
   var ENDPOINT = 'https://formspree.io/f/xpqvkgqn';
   var TIMEOUT = 15000;
   var VALID = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  var STILL = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   counter();
   waitlist();
+
+  function moves() {
+    return !(STILL && STILL.matches);
+  }
 
   function counter() {
     var out = document.getElementById('miles');
@@ -18,10 +23,11 @@
 
     var last = offset();
     var travelled = last;
-    var shown = out.textContent;
+    var shown = '';
+    var cells = [];
     var queued = false;
 
-    read();
+    plain(figure());
     addEventListener('scroll', request, { passive: true });
     addEventListener('resize', request, { passive: true });
 
@@ -29,22 +35,82 @@
       return window.pageYOffset || document.documentElement.scrollTop || 0;
     }
 
-    function request() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(read);
-    }
-
-    function read() {
-      queued = false;
+    function figure() {
       var y = offset();
       travelled += Math.abs(y - last);
       last = y;
       if (travelled < y) travelled = y;
-      var miles = (travelled / PX_PER_MILE).toFixed(1);
-      if (miles === shown) return;
-      shown = miles;
-      out.textContent = miles;
+      return (travelled / PX_PER_MILE).toFixed(1);
+    }
+
+    function request() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(paint);
+    }
+
+    function paint() {
+      queued = false;
+      var text = figure();
+      if (text === shown) return;
+      /* Nothing to roll on the first paint, and nothing sensible to roll when
+         the figure needs a different number of characters. */
+      if (!moves() || text.length !== shown.length) return plain(text);
+      if (!cells.length) split(shown);
+      for (var i = 0; i < text.length; i++) {
+        if (text.charAt(i) !== shown.charAt(i)) roll(cells[i], text.charAt(i));
+      }
+      shown = text;
+    }
+
+    /* The figure is one text node whenever it is standing still, so at rest
+       the markup, the accessible name and a copied selection all read "0.3"
+       rather than three separate boxes. It is only split into per-character
+       cells for as long as one of them is actually moving. */
+    function plain(text) {
+      shown = text;
+      cells = [];
+      out.textContent = text;
+    }
+
+    function split(text) {
+      out.textContent = '';
+      cells = [];
+      for (var i = 0; i < text.length; i++) {
+        var cell = document.createElement('span');
+        var glyph = document.createElement('span');
+        cell.className = 'dg';
+        glyph.className = 'dgc';
+        glyph.textContent = text.charAt(i);
+        cell.appendChild(glyph);
+        out.appendChild(cell);
+        cells.push(cell);
+      }
+    }
+
+    function roll(cell, character) {
+      /* A faster scroll can change the same digit again mid-roll. Drop whatever
+         is still on its way out and start the new one from the current glyph. */
+      while (cell.childNodes.length > 1) cell.removeChild(cell.firstChild);
+      var current = cell.lastChild;
+      current.className = 'dgc dgc-out';
+      current.setAttribute('aria-hidden', 'true');
+      var next = document.createElement('span');
+      next.className = 'dgc dgc-in';
+      next.textContent = character;
+      cell.appendChild(next);
+      window.setTimeout(function () {
+        if (current.parentNode === cell) cell.removeChild(current);
+        if (cell.childNodes.length === 1) cell.firstChild.className = 'dgc';
+        settle();
+      }, 200);
+    }
+
+    function settle() {
+      for (var i = 0; i < cells.length; i++) {
+        if (cells[i].childNodes.length > 1) return;
+      }
+      plain(shown);
     }
   }
 
@@ -64,6 +130,7 @@
       var msg = form.querySelector('.msg');
       var label = button.textContent;
       var sending = false;
+      var done = false;
 
       input.addEventListener('input', function () {
         input.removeAttribute('aria-invalid');
@@ -102,9 +169,18 @@
       return {
         form: form,
         settle: function (owner) {
-          if (row.hidden) return;
-          row.hidden = true;
+          if (done) return;
+          done = true;
           say(msg, 'You’re on the list.', 'ok');
+          if (moves()) {
+            /* Stack the row and the confirmation in one grid cell so they can
+               cross over without the block changing height under them. */
+            form.classList.add('settling');
+            void form.offsetHeight;
+            form.classList.add('settled');
+          } else {
+            row.hidden = true;
+          }
           if (!owner) return;
           msg.setAttribute('tabindex', '-1');
           try { msg.focus({ preventScroll: true }); } catch (e) { msg.focus(); }
